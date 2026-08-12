@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CATDROP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #090b10;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 480px;
+  margin: auto;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+.header {
+  height: 70px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #20242d;
+  background: #0c0f15;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #72e56b;
+}
+
+.balance {
+  background: #171b23;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.coin {
+  color: #ffd84d;
+}
+
+.page {
+  display: none;
+  padding: 20px 16px;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.cat-box {
+  width: 220px;
+  height: 250px;
+  margin: 15px auto 10px;
+  position: relative;
+}
+
+.cat-body {
+  position: absolute;
+  width: 130px;
+  height: 145px;
+  background: #f1b36c;
+  border-radius: 55px 55px 45px 45px;
+  left: 45px;
+  top: 75px;
+}
+
+.cat-head {
+  position: absolute;
+  width: 145px;
+  height: 125px;
+  background: #f5c27d;
+  border-radius: 60px;
+  left: 38px;
+  top: 15px;
+  z-index: 2;
+}
+
+.ear {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  background: #f5c27d;
+  transform: rotate(45deg);
+  top: 0;
+  z-index: 1;
+}
+
+.ear.left {
+  left: 38px;
+}
+
+.ear.right {
+  right: 38px;
+}
+
+.eye {
+  position: absolute;
+  width: 25px;
+  height: 32px;
+  background: #101219;
+  border-radius: 50%;
+  top: 52px;
+  z-index: 3;
+}
+
+.eye:after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 9px;
+  background: white;
+  border-radius: 50%;
+  left: 5px;
+  top: 5px;
+}
+
+.eye.left {
+  left: 70px;
+}
+
+.eye.right {
+  right: 70px;
+}
+
+.nose {
+  position: absolute;
+  width: 14px;
+  height: 10px;
+  background: #ef7582;
+  border-radius: 50%;
+  left: 65px;
+  top: 88px;
+  z-index: 4;
+}
+
+.paw {
+  position: absolute;
+  width: 42px;
+  height: 58px;
+  background: #e9a766;
+  border-radius: 25px;
+  top: 130px;
+  z-index: 4;
+}
+
+.paw.left {
+  left: 28px;
+  transform: rotate(20deg);
+}
+
+.paw.right {
+  right: 28px;
+  transform: rotate(-20deg);
+}
+
+.cat-name {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.subtitle {
+  color: #8e96a5;
+  margin-top: 5px;
+}
+
+.case {
+  margin: 25px auto;
+  width: 250px;
+  height: 155px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #222936, #11151d);
+  border: 1px solid #343b48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.case-icon {
+  font-size: 60px;
+}
+
+.case-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+button {
+  border: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 16px;
+  border-radius: 15px;
+  background: #72e56b;
+  color: #071007;
+  box-shadow: 0 8px 25px rgba(114,229,107,.15);
+}
+
+.primary:active {
+  transform: scale(.98);
+}
+
+.section-title {
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: #11151d;
+  border: 1px solid #222936;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.skin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.skin-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #202633;
+  font-size: 32px;
+}
+
+.skin-info {
+  flex: 1;
+}
+
+.skin-name {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.rarity {
+  font-size: 13px;
+  margin-top: 5px;
+  color: #8e96a5;
+}
+
+.common { color: #b8bec9; }
+.rare { color: #5fa8ff; }
+.epic { color: #c879ff; }
+.legendary { color: #ffd84d; }
+
+.empty {
+  text-align: center;
+  padding: 45px 20px;
+  color: #717887;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.shop-card {
+  background: #11151d;
+  border: 1px solid #222936;
+  border-radius: 18px;
+  padding: 15px;
+  text-align: center;
+}
+
+.shop-emoji {
+  font-size: 48px;
+  margin: 8px;
+}
+
+.price {
+  color: #ffd84d;
+  font-weight: 900;
+  margin: 8px;
+}
+
+.buy {
+  width: 100%;
+  background: #202733;
+  padding: 11px;
+  border-radius: 11px;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: auto;
+  height: 75px;
+  background: rgba(12,15,21,.96);
+  border-top: 1px solid #222936;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  z-index: 20;
+}
+
+.nav {
+  background: transparent;
+  color: #717887;
+  font-size: 12px;
+}
+
+.nav.active {
+  color: #72e56b;
+}
+
+.nav-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 25px;
+}
+
+.popup.show {
+  display: flex;
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 350px;
+  background: #11151d;
+  border: 1px solid #343b48;
+  border-radius: 24px;
+  padding: 25px;
+  text-align: center;
+}
+
+.drop-item {
+  font-size: 75px;
+  margin: 10px;
+}
+
+.drop-name {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.drop-rarity {
+  margin: 8px 0 20px;
+  font-weight: 800;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="logo">CAT<span>DROP</span></div>
+  <div class="balance">🪙 <span id="coins">1000</span></div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="hero">
+
+    <div class="cat-box">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+
+      <div class="cat-body"></div>
+
+      <div class="cat-head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+      </div>
+
+      <div class="paw left"></div>
+      <div class="paw right"></div>
+    </div>
+
+    <div class="cat-name">Мой кот</div>
+    <div class="subtitle">Собирай скины. Открывай сундуки.</div>
+
+    <div class="case">
+      <div class="case-icon">🎁</div>
+      <div class="case-title">CAT CHEST</div>
+    </div>
+
+    <button class="primary" onclick="openChest()">
+      ОТКРЫТЬ СУНДУК — 🪙 100
+    </button>
+
+  </div>
+
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="page">
+
+  <div class="section-title">🎒 Инвентарь</div>
+
+  <div id="inventoryList"></div>
+
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+
+  <div class="section-title">🛒 Магазин</div>
+
+  <div class="shop-grid">
+
+    <div class="shop-card">
+      <div class="shop-emoji">🎁</div>
+      <b>CAT CHEST</b>
+      <div class="price">🪙 100</div>
+      <button class="buy" onclick="openChest()">Купить</button>
+    </div>
+
+    <div class="shop-card">
+      <div class="shop-emoji">🪙</div>
+      <b>500 монет</b>
+      <div class="price">🪙 500</div>
+      <button class="buy" onclick="addCoins(500)">Получить</button>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <b>Скоро</b>
+    <p style="color:#8e96a5">
+      Реальные покупки, Telegram Stars и торговая площадка будут подключены после создания серверной части.
+    </p>
+  </div>
+
+</section>
+
+<nav class="bottom">
+
+  <button class="nav active" onclick="showPage('home',this)">
+    <span class="nav-icon">🏠</span>
+    Играть
+  </button>
+
+  <button class="nav" onclick="showPage('inventory',this)">
+    <span class="nav-icon">🎒</span>
+    Инвентарь
+  </button>
+
+  <button class="nav" onclick="showPage('shop',this)">
+    <span class="nav-icon">🛒</span>
+    Магазин
+  </button>
+
+</nav>
+
+</div>
+
+<!-- DROP POPUP -->
+
+<div id="popup" class="popup">
+
+  <div class="popup-box">
+
+    <div style="color:#8e96a5;font-weight:700">
+      ТЕБЕ ВЫПАЛО
+    </div>
+
+    <div id="dropEmoji" class="drop-item">🐱</div>
+
+    <div id="dropName" class="drop-name">
+      Скин
+    </div>
+
+    <div id="dropRarity" class="drop-rarity">
+      Обычный
+    </div>
+
+    <button class="primary" onclick="closePopup()">
+      ЗАБРАТЬ
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+let coins = 1000;
+
+let inventory = [];
+
+const skins = [
+  {
+    name: "Уличный кот",
+    emoji: "🐈",
+    rarity: "Обычный",
+    class: "common",
+    chance: 55
+  },
+  {
+    name: "Неоновый кот",
+    emoji: "😺",
+    rarity: "Редкий",
+    class: "rare",
+    chance: 30
+  },
+  {
+    name: "Космический кот",
+    emoji: "👽",
+    rarity: "Эпический",
+    class: "epic",
+    chance: 12
+  },
+  {
+    name: "Золотой кот",
+    emoji: "😻",
+    rarity: "Легендарный",
+    class: "legendary",
+    chance: 3
+  }
+];
+
+function updateCoins() {
+  document.getElementById("coins").textContent = coins;
+  localStorage.setItem("catdrop_coins", coins);
+}
+
+function loadGame() {
+
+  const savedCoins = localStorage.getItem("catdrop_coins");
+
+  if(savedCoins !== null) {
+    coins = Number(savedCoins);
+  }
+
+  const savedInventory = localStorage.getItem("catdrop_inventory");
+
+  if(savedInventory) {
+    inventory = JSON.parse(savedInventory);
+  }
+
+  updateCoins();
+  renderInventory();
+}
+
+function saveInventory() {
+  localStorage.setItem(
+    "catdrop_inventory",
+    JSON.stringify(inventory)
+  );
+}
+
+function chooseSkin() {
+
+  const random = Math.random() * 100;
+
+  let total = 0;
+
+  for(const skin of skins) {
+
+    total += skin.chance;
+
+    if(random <= total) {
+      return skin;
+    }
+
+  }
+
+  return skins[0];
+}
+
+function openChest() {
+
+  if(coins < 100) {
+
+    alert("Недостаточно монет!");
+
+    return;
+  }
+
+  coins -= 100;
+
+  updateCoins();
+
+  const skin = chooseSkin();
+
+  inventory.push(skin);
+
+  saveInventory();
+
+  document.getElementById("dropEmoji").textContent = skin.emoji;
+
+  document.getElementById("dropName").textContent = skin.name;
+
+  const rarity = document.getElementById("dropRarity");
+
+  rarity.textContent = skin.rarity;
+
+  rarity.className = "drop-rarity " + skin.class;
+
+  document.getElementById("popup").classList.add("show");
+
+  renderInventory();
+}
+
+function closePopup() {
+  document.getElementById("popup").classList.remove("show");
+}
+
+function renderInventory() {
+
+  const list = document.getElementById("inventoryList");
+
+  if(inventory.length === 0) {
+
+    list.innerHTML = `
+      <div class="empty">
+        <div style="font-size:55px">🎒</div>
+        <h3>Инвентарь пуст</h3>
+        <p>Открой сундук и получи первый скин.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  list.innerHTML = "";
+
+  inventory.forEach((skin) => {
+
+    const card = document.createElement("div");
+
+    card.className = "card skin";
+
+    card.innerHTML = `
+      <div class="skin-icon">${skin.emoji}</div>
+
+      <div class="skin-info">
+
+        <div class="skin-name">
+          ${skin.name}
+        </div>
+
+        <div class="rarity ${skin.class}">
+          ${skin.rarity}
+        </div>
+
+      </div>
+    `;
+
+    list.appendChild(card);
+
+  });
+}
+
+function addCoins(amount) {
+
+  coins += amount;
+
+  updateCoins();
+
+  alert("Монеты добавлены!");
+
+}
+
+function showPage(id, button) {
+
+  document.querySelectorAll(".page")
+    .forEach(page => page.classList.remove("active"));
+
+  document.getElementById(id)
+    .classList.add("active");
+
+  document.querySelectorAll(".nav")
+    .forEach(nav => nav.classList.remove("active"));
+
+  button.classList.add("active");
+
+}
+
+loadGame();
+
+</script>
+
+</body>
+</html>
